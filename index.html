@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>BEYOND University | Exam</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101827;color:#f5f2e9;
+ font-family:Tahoma,Arial,sans-serif;line-height:1.9;
+}
+.container{max-width:650px;margin:auto;padding:20px 15px 40px}
+.header{text-align:center;padding:25px 10px}
+.logo{font-size:38px;color:#d9b66d}
+h1{font-size:25px;margin:5px 0;color:#e5c783}
+.subtitle{color:#aab4c4;font-size:13px}
+.panel{
+ background:#192538;border:1px solid #34445a;
+ border-radius:17px;padding:18px;margin:15px 0;
+}
+.progress{height:7px;background:#34445a;border-radius:20px;overflow:hidden}
+.bar{height:100%;width:0;background:#d9b66d;transition:.3s}
+.meta{display:flex;justify-content:space-between;color:#c3cbd6;font-size:13px;margin:12px 0}
+.question-title{color:#e5c783;font-weight:bold;font-size:17px}
+.question{font-size:15px;margin:12px 0}
+.option{
+ display:block;width:100%;text-align:right;
+ background:#223148;color:#f5f2e9;
+ border:1px solid #40516a;border-radius:11px;
+ padding:12px;margin:9px 0;font-size:14px;
+ font-family:inherit;cursor:pointer;
+}
+.option.selected{border:2px solid #e1bd72;background:#34445a}
+.option:disabled{opacity:1;cursor:default}
+button.main{
+ width:100%;border:0;border-radius:12px;
+ background:#d9b66d;color:#182132;
+ font-weight:bold;font-family:inherit;
+ font-size:16px;padding:14px;margin-top:12px;
+ cursor:pointer;
+}
+button.main:disabled{opacity:.4}
+.hidden{display:none}
+.result{text-align:center}
+.score{font-size:48px;color:#e5c783;font-weight:bold}
+.good{color:#6ed69a}
+.bad{color:#ff8585}
+.small{font-size:12px;color:#aab4c4}
+.footer{text-align:center;color:#aab4c4;font-size:12px;margin-top:25px}
+</style>
+</head>
+<body>
+<div class="container">
+<header class="header">
+ <div class="logo">🎓</div>
+ <h1>BEYOND University</h1>
+ <div class="subtitle">فراتر از دانسته‌های امروز</div>
+</header>
+
+<section class="panel" id="quiz">
+ <h2 style="text-align:center;color:#e5c783">آزمون هفتگی شماره ۰۰۶</h2>
+ <p class="subtitle" style="text-align:center">جمعه | ۶ آذر ۱۴۰۵</p>
+ <div class="meta">
+  <span id="counter">سؤال ۱ از ۷</span>
+  <span id="answered">پاسخ داده‌شده: ۰</span>
+ </div>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+ <div id="questionArea"></div>
+ <button class="main" id="nextBtn" disabled>سؤال بعدی ←</button>
+ <p class="small" style="text-align:center">پاسخ‌ها را انتخاب کن و در پایان نتیجه را ببین.</p>
+</section>
+
+<section class="panel hidden result" id="result">
+ <div style="font-size:38px">🏆</div>
+ <h2 style="color:#e5c783">کارنامه آزمون BEYOND</h2>
+ <div class="score" id="score">۰ از ۷</div>
+ <div id="rank" style="font-size:19px;margin:10px"></div>
+ <p><span class="good" id="correct"></span> پاسخ صحیح</p>
+ <p><span class="bad" id="wrong"></span> پاسخ اشتباه</p>
+ <p id="percent" class="small"></p>
+ <div id="review" style="text-align:right"></div>
+ <button class="main" onclick="location.reload()">شرکت مجدد در آزمون</button>
+</section>
+
+<footer class="footer">
+ BEYOND | Learn Beyond. Think Beyond. Live Beyond.
+</footer>
+</div>
+
+<script>
+const questions=[
+{
+ title:"سؤال ۱ | جست‌وجوی حرفه‌ای",
+ text:"اگر بخواهیم فقط از یک وب‌سایت مشخص در گوگل نتیجه بگیریم، از کدام دستور استفاده می‌کنیم؟",
+ options:["الف) filetype:","ب) site:","ج) search:","د) exact:"],
+ answer:1
+},
+{
+ title:"سؤال ۲ | جست‌وجوی هوشمندانه",
+ text:"برای پیدا کردن فایل‌های PDF درباره یک موضوع مشخص، کدام دستور مناسب‌تر است؟",
+ options:["الف) site:","ب) filetype:pdf","ج) remove:pdf","د) find:pdf"],
+ answer:1
+},
+{
+ title:"سؤال ۳ | تشخیص اخبار جعلی",
+ text:"کدام مورد برای تشخیص اعتبار یک خبر اهمیت بیشتری دارد؟",
+ options:["الف) تعداد لایک‌ها","ب) تعداد بازدیدها","ج) بررسی منبع و شواهد مستقل","د) تعداد کامنت‌ها"],
+ answer:2
+},
+{
+ title:"سؤال ۴ | راستی‌آزمایی",
+ text:"اگر خبری در یک رسانه منتشر شود، بهترین اقدام چیست؟",
+ options:["الف) پذیرفتن خبر به دلیل معروف بودن رسانه","ب) بررسی تاریخ، شواهد و منابع مستقل","ج) توجه به تعداد بازنشرها","د) اعتماد به اولین نتیجه گوگل"],
+ answer:1
+},
+{
+ title:"سؤال ۵ | تصمیم‌گیری",
+ text:"در روش پنج‌مرحله‌ای تصمیم‌گیری، بعد از تعریف مسئله چه کاری انجام می‌دهیم؟",
+ options:["الف) انتخاب فوری","ب) بررسی حداقل سه گزینه","ج) پیش‌بینی پیامدها","د) اقدام نهایی"],
+ answer:1
+},
+{
+ title:"سؤال ۶ | تفکر منطقی",
+ text:"چرا باید پیش از انتخاب نهایی، پیامدهای گزینه‌های مختلف را بررسی کنیم؟",
+ options:["الف) برای به تعویق انداختن تصمیم","ب) برای انتخاب گزینه‌ای با پیامدهای مناسب‌تر","ج) برای حذف تمام ریسک‌ها","د) برای پیروی از نظر دیگران"],
+ answer:1
+},
+{
+ title:"سؤال ۷ | معمای هوش",
+ text:"در یک مسابقه دو، شما از نفر دوم سبقت می‌گیرید. اکنون در چه جایگاهی قرار دارید؟",
+ options:["الف) نفر اول","ب) نفر دوم","ج) نفر سوم","د) بستگی به تعداد شرکت‌کنندگان دارد"],
+ answer:1
+}
+];
+
+let current=0;
+let answers=Array(questions.length).fill(null);
+
+const area=document.getElementById("questionArea");
+const next=document.getElementById("nextBtn");
+
+function render(){
+ const q=questions[current];
+ document.getElementById("counter").textContent=
+ "سؤال "+(current+1)+" از "+questions.length;
+ document.getElementById("answered").textContent=
+ "پاسخ داده‌شده: "+answers.filter(x=>x!==null).length;
+ document.getElementById("bar").style.width=
+ ((current+1)/questions.length*100)+"%";
+
+ area.innerHTML="";
+ const title=document.createElement("div");
+ title.className="question-title";
+ title.textContent=q.title;
+ area.appendChild(title);
+
+ const text=document.createElement("div");
+ text.className="question";
+ text.textContent=q.text;
+ area.appendChild(text);
+
+ q.options.forEach((option,index)=>{
+  const btn=document.createElement("button");
+  btn.className="option"+
+  (answers[current]===index?" selected":"");
+  btn.textContent=option;
+  btn.onclick=()=>{
+   answers[current]=index;
+   render();
+  };
+  area.appendChild(btn);
+ });
+
+ next.textContent=current===questions.length-1?
+ "پایان آزمون و مشاهده نتیجه":"سؤال بعدی ←";
+ next.disabled=answers[current]===null;
+}
+
+next.onclick=()=>{
+ if(answers[current]===null)return;
+ if(current<questions.length-1){
+  current++;
+  render();
+ }else{
+  finish();
+ }
+};
+
+function finish(){
+ const total=questions.filter((q,i)=>answers[i]===q.answer).length;
+ const wrong=questions.length-total;
+ let rank=total===7?"🏆 استاد بیاند":
+ total>=5?"🥇 پژوهشگر ممتاز":
+ total>=3?"📚 دانشجوی پرتلاش":
+ "🌱 فرصت دوباره برای یادگیری";
+
+ document.getElementById("quiz").classList.add("hidden");
+ document.getElementById("result").classList.remove("hidden");
+ document.getElementById("score").textContent=total+" از ۷";
+ document.getElementById("rank").textContent=rank;
+ document.getElementById("correct").textContent=total;
+ document.getElementById("wrong").textContent=wrong;
+ document.getElementById("percent").textContent=
+ "درصد موفقیت: "+Math.round(total/7*100)+"٪";
+
+ const review=document.getElementById("review");
+ questions.forEach((q,i)=>{
+  const p=document.createElement("p");
+  const correct=answers[i]===q.answer;
+  p.style.borderBottom="1px solid #34445a";
+  p.style.padding="8px 0";
+  p.textContent=(correct?"✅ ":"❌ ")+q.title+
+   " | پاسخ درست: "+q.options[q.answer];
+  review.appendChild(p);
+ });
+}
+render();
+</script>
+</body>
+</html>
